@@ -11,8 +11,86 @@
 # PROGRAM: 
 
 // analyze audio signal
+```
+
+clc;
+clear;
+close;
+
+// DFT ANALYSIS OF AUDIO SIGNAL
+
+// Read audio file
+[x, Fs] = wavread("audio.wav");
+
+// Convert stereo signal into mono
+if size(x,2) == 2 then
+    x = (x(:,1) + x(:,2))/2;
+end
+
+// Calculate number of samples
+N = length(x);
+
+// Time duration
+t = (0:N-1)/Fs;
+
+// Display audio details
+disp("Audio Sampling Frequency:");
+disp(Fs);
+
+disp("Total Number of Samples:");
+disp(N);
+
+disp("Audio Duration:");
+disp(N/Fs);
+
+// Calculate DFT using FFT
+Y = fft(x);
+
+// Calculate magnitude
+M = abs(Y);
+
+// Frequency calculation
+freq = (0:N-1)*Fs/N;
+
+// Extract positive frequencies
+half = floor(N/2);
+
+freq_pos = freq(1:half);
+mag_pos = M(1:half);
+
+// Calculate phase spectrum
+P = atan(imag(Y), real(Y));
+phase_pos = P(1:half);
+
+// Plot results
+scf(1);
+clf();
+
+subplot(3,1,1);
+plot(t,x);
+xtitle("Input Audio Signal","Time (s)","Amplitude");
+xgrid();
+
+subplot(3,1,2);
+plot(freq_pos,mag_pos);
+xtitle("DFT Magnitude Spectrum","Frequency (Hz)","Magnitude");
+xgrid();
+
+subplot(3,1,3);
+plot(freq_pos,phase_pos);
+xtitle("DFT Phase Spectrum","Frequency (Hz)","Phase (Radians)");
+xgrid();
+
+disp("Audio DFT Analysis Completed Successfully.");
+```
 
 # OUTPUT: 
 
+<img width="640" height="480" alt="image" src="https://github.com/user-attachments/assets/6097fcf3-4fed-435f-a50f-b957281ee984" />
+
+<img width="700" height="525" alt="image" src="https://github.com/user-attachments/assets/06b3ba21-bb4e-4578-8fc0-ebbaac3d41fc" />
 
 # RESULTS
+Thus, the DFT analysis of the audio signal was successfully performed using Scilab. The audio signal was read, transformed into the frequency domain using FFT, and its magnitude and phase spectra were obtained.
+
+Important: This program uses the FFT algorithm to calculate the DFT of your recorded audio. It does not require any additional AI software or external audio-processing software.
